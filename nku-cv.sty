@@ -1,0 +1,137 @@
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{nku-cv}[2026/12/15 v1.0 Unofficial Nankai CV]
+\RequirePackage[a4paper,left=14mm,right=14mm,top=30mm,bottom=17mm,noheadfoot]{geometry}
+\RequirePackage{graphicx,xcolor,tikz,enumitem}
+\RequirePackage{fontspec,xeCJK,fontawesome5}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={个人简历},pdfsubject={南开大学}}
+
+% 主题色。其余装饰均由主色派生。
+\definecolor{NKPurple}{HTML}{802358}
+\definecolor{NKInk}{HTML}{27242A}
+\definecolor{NKDate}{HTML}{4F4550}
+\colorlet{NKRule}{NKPurple!33}
+\setmainfont[BoldFont=texgyrepagella-bold.otf]{texgyrepagella-regular.otf}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,Script=Default]{FandolSong-Regular.otf}
+\newCJKfontfamily\NKkai[Script=Default]{FandolKai-Regular.otf}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\DeclareMathSizes{10.8}{10.8}{8}{5}
+\AtBeginDocument{\color{NKInk}\fontsize{10.8pt}{16.4pt}\selectfont}
+\setlist[itemize]{leftmargin=1.48em,labelsep=.62em,topsep=0pt,partopsep=0pt,
+  itemsep=0pt,parsep=0pt,label={\textcolor{NKPurple}{\raisebox{.14ex}{\scriptsize\textbullet}}}}
+
+% 页眉的八角星与校训。
+\newcommand{\NKoctagram}{%
+  \tikz[baseline=-.55ex,x=1mm,y=1mm]{%
+    \draw[NKPurple,line width=.52pt] (-1,-1) rectangle (1,1);
+    \draw[NKPurple,line width=.52pt,rotate=45] (-1,-1) rectangle (1,1);}}
+\newcommand{\NKmotto}{%
+  \NKkai\fontsize{13.8pt}{16pt}\selectfont
+  允\kern.20em 公\kern.20em 允\kern.20em 能\hspace{.76em}%
+  \NKoctagram\hspace{.76em}日\kern.20em 新\kern.20em 月\kern.20em 异}
+\newif\ifNKwatermark
+\NKwatermarktrue
+\newif\ifNKshowphoto
+\NKshowphototrue
+% 默认用文字排出校名。自备横版组合校标时，左侧应为圆章。
+\newcommand{\NKnameplate}{%
+  \IfFileExists{images/nk_logo.pdf}{%
+    \includegraphics[width=42mm,height=16mm,keepaspectratio]{images/nk_logo.pdf}%
+  }{%
+    \begin{tabular}{@{}l@{}}
+      {\fontsize{21pt}{22pt}\selectfont\bfseries 南\kern.32em 开\kern.32em 大\kern.32em 学}\\[1pt]
+      {\fontsize{8pt}{9pt}\selectfont\addfontfeatures{LetterSpace=11}NANKAI UNIVERSITY}
+    \end{tabular}%
+  }}
+% 默认水印为几何线条。横版组合校标的裁剪尺寸按 554.593 x 201.502 bp 设置。
+\newcommand{\NKstamp}{%
+  \IfFileExists{images/nk_logo.pdf}{%
+    \node at (105,150) {\includegraphics[trim=0 0 353.091bp 0,clip,width=121mm]{images/nk_logo.pdf}};
+    \fill[white,opacity=.958] (43,88) rectangle (167,212);
+  }{%
+    \begin{scope}[shift={(105,150)},draw=NKPurple!4]
+      \foreach \angle in {0,45}{
+        \draw[rotate=\angle,line width=1.2mm] (-39,-39) rectangle (39,39);
+        \draw[rotate=\angle,line width=.35mm] (-37,-37) rectangle (37,37);
+      }
+    \end{scope}%
+  }}
+\newcommand{\NKpage}{%
+  \begin{tikzpicture}[overlay,x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+    \ifNKwatermark\NKstamp\fi
+    \fill[NKPurple] (0,0) rectangle (210,1.25);
+    \node[anchor=west,text=NKPurple] at (14,13.2) {\NKnameplate};
+    \node[text=NKPurple] at (96.5,14.2) {\HeaderText};
+    \node[anchor=south east] at (196,24.5) {\includegraphics[width=58mm]{images/balitai.pdf}};
+    \draw[NKPurple,line width=.8pt] (14,24.5)--(196,24.5);
+    % 页脚。两端以同心八角构成暗纹。
+    \begin{scope}
+      \clip (0,285) rectangle (210,297);
+      \fill[NKPurple] (0,285) rectangle (210,297);
+      \foreach \x in {2,208}{
+        \begin{scope}[shift={(\x,291)}]
+          \foreach \r in {4,6,8,10,12,14}{
+            \draw[NKPurple!87,line width=.45pt] (-\r,-\r) rectangle (\r,\r);
+            \draw[NKPurple!87,line width=.45pt,rotate=45] (-\r,-\r) rectangle (\r,\r);
+          }
+        \end{scope}}
+    \end{scope}
+    \node[text=white,font=\fontsize{9.3pt}{11pt}\selectfont] at (105,291)
+      {\strut\FooterContact};
+  \end{tikzpicture}}
+% 提前构建页面装饰，确保透明度资源在输出第一页前注册。
+\newsavebox{\NKdecor}
+\AtBeginDocument{\sbox{\NKdecor}{\NKpage}}
+\AddToHook{shipout/background}{\put(0,0){\usebox{\NKdecor}}}
+
+% 证件照框。保留照片的原始长宽比，避免把人脸拉伸。
+\newcommand{\NKphoto}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,outer sep=0pt]
+    \path[use as bounding box] (0,0) rectangle (26.25,35);
+    \IfFileExists{\PhotoFile}{%
+      \node at (13.125,17.5) {\includegraphics[width=25mm,height=33.75mm,keepaspectratio]{\PhotoFile}};
+    }{%
+      \fill[NKPurple!3] (0,0) rectangle (26.25,35);
+      \node[text=NKPurple!32,font=\fontsize{25}{26}\selectfont] at (13.125,20.8) {\faUser};
+      \node[text=NKPurple!72,font=\fontsize{9}{11}\selectfont] at (13.125,10.3) {证件照};
+    }
+    \draw[NKPurple!38,line width=.45pt] (0,0) rectangle (26.25,35);
+  \end{tikzpicture}}
+
+% 栏目标题与分隔线。每个栏目整体跟随其后的正文。
+\newcommand{\CVheading}[2]{%
+  \par\nointerlineskip
+  \vbox{%
+    \hbox to \linewidth{\color{NKPurple}\fontsize{15pt}{18pt}\selectfont
+      \makebox[1.4em][c]{\fontsize{13pt}{16pt}\selectfont #1}%
+      \hspace{.5em}\bfseries\strut #2\hfil}%
+    \vskip 3.2pt\nointerlineskip
+    \hbox to \linewidth{\color{NKPurple}\rule{32mm}{.95pt}%
+      \color{NKRule}\leaders\hrule height .5pt\hfill}}%
+  \nobreak\vskip 5pt\nointerlineskip}
+\newcommand{\CVsection}[2]{\par\addvspace{14pt}\CVheading{#1}{#2}}
+\newcommand{\CVspace}{\par\addvspace{5pt}}
+\newcommand{\CVentry}[2]{%
+  \par\noindent\strut #1\hfill{\color{NKDate}\fontsize{10.2pt}{15pt}\selectfont #2}\par\nobreak}
+\newcommand{\CVlabel}[1]{\makebox[4.1em][s]{\bfseries #1}：}
+\newcommand{\CVfirst}{%
+  \noindent
+  \begin{minipage}[c]{\dimexpr\linewidth\ifNKshowphoto-33mm\fi\relax}
+    \CVheading{\faAddressCard}{个人信息}
+    \vspace{2pt}%
+    \makebox[.52\linewidth][l]{\CVlabel{姓\hfill 名}\YourName}%
+    \CVlabel{性\hfill 别}\YourGender\par
+    \vspace{4pt}%
+    \makebox[.52\linewidth][l]{\CVlabel{出生年月}\YourBirth}%
+    \CVlabel{政治面貌}\YourStatus\par
+    \vspace{14pt}%
+    \CVheading{\faGraduationCap}{教育背景}
+  \end{minipage}%
+  \ifNKshowphoto
+    \hfill\begin{minipage}[c]{26.5mm}\centering\NKphoto\end{minipage}%
+  \fi
+  \par\vspace{4pt}\nointerlineskip}

@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+% 南开大学风格中文简历。文中的学习经历、项目和数字均为虚构示例。
+% 请按实际情况替换或删除示例内容，再将简历用于投递。
+\documentclass[11pt,a4paper]{article}
+\usepackage{nku-cv}
+
+% 个人信息。请将私人照片和联系信息保存在自己的副本中。
+\newcommand{\YourName}{你的姓名}
+\newcommand{\YourGender}{请填写}
+\newcommand{\YourBirth}{某年某月}
+\newcommand{\YourStatus}{请填写}
+\newcommand{\PhotoFile}{images/photo.jpg}
+\newcommand{\HeaderText}{\NKmotto}
+% \NKwatermarkfalse  % 取消注释可隐藏背景水印
+% \NKshowphotofalse  % 取消注释可隐藏照片框，自动扩大个人信息栏
+\newcommand{\EmailAddress}{name@example.com}
+\newcommand{\PhoneNumber}{1XX-XXXX-XXXX}
+\newcommand{\FooterContact}{%
+  \faEnvelope\enspace\href{mailto:\EmailAddress}{\EmailAddress}%
+  \hspace{12mm}\faPhone\enspace\PhoneNumber}
+
+\begin{document}
+\CVfirst
+
+% 只保留与本人学历相符的条目。
+\CVentry{\textbf{南开大学}\quad 应用统计硕士}{2025年9月起}
+\begin{itemize}
+  \item 研究方向为城市交通需求预测，关注天气与节假日对出行的影响。
+  \item 主修时间序列分析、多元统计分析和抽样调查。
+  \item 在课程研讨中演示如何用过去四周的客流估计下一周的用车需求。
+\end{itemize}
+
+\CVspace
+\CVentry{\textbf{本科院校名称}\quad 统计学学士}{2021年9月--2025年6月}
+\begin{itemize}
+  \item 主修概率论、数理统计、回归分析和数据库原理。
+  \item 毕业论文《不同天气条件下城市短途出行方式的选择》。
+  \item 负责问卷设计和数据核对，按出行距离比较步行、骑行和公交的占比。
+\end{itemize}
+
+\CVsection{\faChartLine}{科研实践}
+\CVentry{\textbf{共享单车需求预测}\quad 课程研究}{2026年3月--6月}
+\begin{itemize}
+  \item 将模拟订单按站点和小时汇总，分别标注降雨、周末与法定节假日。
+  \item 留出最后四周检验预测结果，比较历史均值法与回归模型的误差。
+  \item 加入降雨信息后，每站每小时的平均绝对误差从 8 辆降至 6 辆。
+\end{itemize}
+
+\CVspace
+\CVentry{\textbf{公交候车时间调查}\quad 抽样设计}{2025年10月--12月}
+\begin{itemize}
+  \item 在早高峰、午间和晚高峰分别取样，记录乘客到站和上车的时间。
+  \item 对比各时段的中位数与最长等待时间，标出班次间隔不稳定的站点。
+\end{itemize}
+
+\CVsection{\faProjectDiagram}{项目经历}
+\CVentry{\textbf{自习室空座查询}\quad 数据处理与展示}{2026年4月--5月}
+\begin{itemize}
+  \item 根据模拟预约记录拆分占用时段，剔除已取消和重复提交的预约。
+  \item 按楼层、日期和时段绘制热力图，支持查找连续空闲两小时的座位。
+  \item 编写跨时段预约和临时取消的测试用例，核对每个时段的可用座位数。
+\end{itemize}
+
+\CVspace
+\CVentry{\textbf{图书借阅月报}\quad 报表自动化}{2025年9月--11月}
+\begin{itemize}
+  \item 为借出、续借和归还三类记录分别制定统计规则，避免重复计算借阅量。
+  \item 将数据检查、分类汇总和图表导出合并到一个脚本中，按月生成报告。
+  \item 在报告中列出缺少书目编号的记录，方便逐条核查。
+\end{itemize}
+
+% 末尾两栏宽度之和应小于正文宽度。
+\par\addvspace{10pt}\noindent
+\begin{minipage}[t]{.61\linewidth}
+  \vspace{0pt}\CVheading{\faWrench}{技能特长}
+  \begin{itemize}[itemsep=3pt]
+    \item 用 Python 拟合回归模型，检查残差分布。
+    \item 用 SQL 关联多张表，按时间和区域汇总订单。
+    \item 用 R Markdown 生成可复现的分析报告。
+  \end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}
+  \vspace{0pt}\CVheading{\faStar}{兴趣爱好}
+  \begin{itemize}[itemsep=3pt]
+    \item 城市骑行与路线规划
+    \item 建筑摄影
+    \item 羽毛球双打
+  \end{itemize}
+\end{minipage}
+\end{document}

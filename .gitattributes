@@ -1,0 +1,9 @@
+* text=auto
+*.tex text eol=lf
+*.sty text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.png binary
+# Keep the source archive for Overleaf free of non-TeX tools.
+/tools export-ignore

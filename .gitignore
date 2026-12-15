@@ -1,0 +1,23 @@
+# LaTeX build output
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex*
+*.toc
+*.xdv
+*.pdf
+!images/balitai.pdf
+/build/
+/out/
+
+# Keep personal files in a private copy.
+images/photo.*
+images/nk_logo.*
+private/
+personal.tex
+*.local.tex
+*.zip
+.DS_Store
+Thumbs.db
